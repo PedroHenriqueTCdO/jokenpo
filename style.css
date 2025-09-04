@@ -64,7 +64,6 @@ button:hover {
     opacity: 0.9;
 }
 
-/* Paleta chamativa para cada botão */
 .scissor {
     background: linear-gradient(135deg, #ff005d, #ff7b00);
 }

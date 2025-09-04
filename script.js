@@ -2,6 +2,11 @@ const result = document.querySelector(".result")
 const humanScore = document.querySelector(".human-score")
 const machineScore = document.querySelector(".machine-score")
 
+const GAME_OPTIONS = {
+    PEDRA: 'rock',
+    PAPEL: 'paper',
+    TESOURA: 'scissor'
+}
 
 const playHuman = (choiceHuman) => {
 
@@ -9,7 +14,7 @@ const playHuman = (choiceHuman) => {
 }
 
 const playMachine = () => {
-    const choicesMachine = ['rock', 'paper', 'scissor']
+    const choicesMachine = [GAME_OPTIONS.PEDRA, GAME_OPTIONS.PAPEL, GAME_OPTIONS.TESOURA]
     const random = Math.floor(Math.random() * 3)
 
     return choicesMachine[random]
@@ -22,9 +27,9 @@ const playGame = (human, machine) => {
 
     if (human === machine) {
         result.innerHTML = "Empate!!!"
-    } else if (human === 'paper' && machine === 'pedra' ||
-        human === 'rock' && machine === 'scissor' ||
-        human === 'scissor' && machine === 'paper') {
+    } else if (human === GAME_OPTIONS.PAPEL && machine === GAME_OPTIONS.PEDRA ||
+        human === GAME_OPTIONS.PEDRA && machine === GAME_OPTIONS.TESOURA ||
+        human === GAME_OPTIONS.TESOURA && machine === GAME_OPTIONS.PAPEL) {
             humanScoreNumber++
             humanScore.innerHTML = (humanScoreNumber)
 
